@@ -11,10 +11,10 @@ header{display:flex;align-items:center;justify-content:space-between;border-bott
 .brand{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9f5ff,#32a9dc 45%,#174a7b 75%);box-shadow:0 0 26px #39c9f477}
 h1{font-size:18px;letter-spacing:3px;margin:0}.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
 select,button,textarea{font:inherit}select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
-.status{font-size:12px;color:#9fe6c1;margin:18px 4px}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#50d99a;margin-right:8px}
+.voicebar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 4px 2px}.voicebar label{font-size:12px;color:var(--muted)}.voicebar select{max-width:210px;font-size:12px}.voicebar input{width:90px;accent-color:#38c7ec}.voicebar .action{font-size:12px;padding:8px 10px}.status{font-size:12px;color:#9fe6c1;margin:18px 4px}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#50d99a;margin-right:8px}
 main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 0 20px}.welcome{margin:auto;text-align:center;max-width:620px;padding:35px 10px}.welcome .big{font-size:38px;margin-bottom:12px}.welcome h2{font-size:27px;margin:8px 0}.welcome p{color:var(--muted);line-height:1.6}
 .suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}.suggestions button{background:var(--panel);border:1px solid var(--line);color:#cde6fb;border-radius:20px;padding:9px 13px;cursor:pointer}
-.msg{max-width:82%;padding:14px 16px;border-radius:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#16436a;border:1px solid #28628e}.assistant{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}.label{font-size:10px;color:var(--cyan);letter-spacing:1.4px;margin-bottom:6px}
+.msg{max-width:82%;padding:14px 16px;border-radius:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#16436a;border:1px solid #28628e}.assistant{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}.label{font-size:10px;color:var(--cyan);letter-spacing:1.4px;margin-bottom:6px}.replytools{display:flex;justify-content:flex-end;margin-top:8px}.replytools button{font-size:11px;padding:6px 9px}
 .composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding:14px 0 8px}
 .entry{display:flex;align-items:flex-end;gap:9px;background:var(--panel);border:1px solid #314763;border-radius:18px;padding:10px;box-shadow:0 12px 40px #0006}
 textarea{flex:1;resize:none;max-height:160px;min-height:44px;background:transparent;border:0;outline:0;color:var(--text);padding:11px 8px;line-height:1.45}
@@ -26,6 +26,7 @@ textarea{flex:1;resize:none;max-height:160px;min-height:44px;background:transpar
 <body><div class="app">
 <header><div class="brand"><div class="orb"></div><div><h1>J.A.R.V.I.S</h1><div class="sub">PERSONAL AI OPERATOR</div></div></div>
 <select id="lang" aria-label="Language"><option value="English">English</option><option value="Sinhala">සිංහල</option><option value="Auto">Auto detect</option></select></header>
+<div class="voicebar"><label for="voice">JARVIS voice</label><select id="voice"><option value="">System default voice</option></select><label for="rate">Speed</label><input id="rate" type="range" min="0.75" max="1.2" step="0.05" value="1"><button class="action" id="autoSpeak" type="button">🔊 Auto voice: ON</button></div>
 <div class="status" id="status">Ready when you are</div>
 <main id="chat"><section class="welcome" id="welcome"><div class="big">✦</div><h2>What can I help you with?</h2><p>Ask anything. Brainstorm ideas, plan your business, write content, learn something new, or just have a conversation.</p><div class="suggestions">
 <button data-prompt="Help me find potential clients for my digital agency.">Find clients</button>
@@ -38,11 +39,34 @@ textarea{flex:1;resize:none;max-height:160px;min-height:44px;background:transpar
 <script>
 const chat=document.getElementById('chat'), welcome=document.getElementById('welcome'), input=document.getElementById('prompt'), send=document.getElementById('send'), statusEl=document.getElementById('status');
 let history=[], busy=false;
-function addMessage(role,text){if(welcome)welcome.remove();const el=document.createElement('div');el.className='msg '+(role==='user'?'user':'assistant');if(role!=='user'){const lab=document.createElement('div');lab.className='label';lab.textContent='JARVIS';el.appendChild(lab)}const body=document.createElement('div');body.textContent=text;el.appendChild(body);chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});return el}
-function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lang=document.getElementById('lang').value;if(lang==='Sinhala')u.lang='si-LK';else if(lang==='English')u.lang='en-US';window.speechSynthesis.speak(u)}
+let autoSpeak=true;
+let availableVoices=[];
+const voiceSelect=document.getElementById('voice');
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  availableVoices=window.speechSynthesis.getVoices();
+  const previous=voiceSelect.value;
+  voiceSelect.innerHTML='<option value="">System default voice</option>';
+  availableVoices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';voiceSelect.appendChild(o)});
+  if(previous && Number(previous)<availableVoices.length)voiceSelect.value=previous;
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){statusEl.textContent='Speech is not supported by this browser';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const lang=document.getElementById('lang').value;
+  u.lang=lang==='Sinhala'?'si-LK':'en-US';
+  u.rate=Number(document.getElementById('rate').value)||1;
+  const selected=voiceSelect.value;
+  if(selected!=='' && availableVoices[Number(selected)])u.voice=availableVoices[Number(selected)];
+  window.speechSynthesis.speak(u);
+}
+function addMessage(role,text){if(welcome)welcome.remove();const el=document.createElement('div');el.className='msg '+(role==='user'?'user':'assistant');if(role!=='user'){const lab=document.createElement('div');lab.className='label';lab.textContent='JARVIS';el.appendChild(lab)}const body=document.createElement('div');body.textContent=text;el.appendChild(body);if(role!=='user'){const tools=document.createElement('div');tools.className='replytools';const replay=document.createElement('button');replay.className='action';replay.type='button';replay.textContent='🔊 Play reply';replay.addEventListener('click',()=>speak(text));tools.appendChild(replay);el.appendChild(tools)}chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});return el}
 async function ask(text){if(!text.trim()||busy)return;busy=true;send.disabled=true;addMessage('user',text);history.push({role:'user',text});input.value='';statusEl.textContent='JARVIS is thinking…';const typing=document.createElement('div');typing.className='typing';typing.textContent='JARVIS is thinking…';chat.appendChild(typing);
-try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-16),language:document.getElementById('lang').value})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed');const reply=data.reply||'I could not create a response.';typing.remove();addMessage('assistant',reply);history.push({role:'assistant',text:reply});statusEl.textContent='Connected · Ready';speak(reply)}catch(e){typing.remove();addMessage('assistant','Connection issue: '+e.message+'. Check the Gemini key and Cloudflare Function settings.');statusEl.textContent='Connection needs attention'}finally{busy=false;send.disabled=false;input.focus()}}
+try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-16),language:document.getElementById('lang').value})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed');const reply=data.reply||'I could not create a response.';typing.remove();addMessage('assistant',reply);history.push({role:'assistant',text:reply});statusEl.textContent='Connected · Ready';if(autoSpeak)speak(reply)}catch(e){typing.remove();addMessage('assistant','Connection issue: '+e.message+'. Check the Gemini key and Cloudflare Function settings.');statusEl.textContent='Connection needs attention'}finally{busy=false;send.disabled=false;input.focus()}}
 send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(input.value)}});document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.prompt)));
+document.getElementById('autoSpeak').addEventListener('click',()=>{autoSpeak=!autoSpeak;document.getElementById('autoSpeak').textContent=autoSpeak?'🔊 Auto voice: ON':'🔇 Auto voice: OFF';if(!autoSpeak && 'speechSynthesis' in window)window.speechSynthesis.cancel()});
+if('speechSynthesis' in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}else{document.getElementById('autoSpeak').disabled=true;document.getElementById('autoSpeak').textContent='Voice unavailable'}
 document.getElementById('clear').addEventListener('click',()=>{history=[];chat.innerHTML='';const w=document.createElement('section');w.className='welcome';w.innerHTML='<div class="big">✦</div><h2>New conversation</h2><p>What would you like to talk about?</p>';chat.appendChild(w);statusEl.textContent='Ready when you are';});
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;const mic=document.getElementById('mic');if(!SpeechRecognition){mic.disabled=true;mic.title='Speech recognition is not supported in this browser'}else{mic.addEventListener('click',()=>{const r=new SpeechRecognition();const l=document.getElementById('lang').value;r.lang=l==='Sinhala'?'si-LK':'en-US';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;ask(input.value)};r.onerror=()=>statusEl.textContent='Microphone unavailable';r.start();statusEl.textContent='Listening…'})}
 </script></body></html>
