@@ -4,770 +4,1263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030814">
-<title>J.A.R.V.I.S | AI Command Centre</title>
+<meta name="theme-color" content="#050914">
+<title>J.A.R.V.I.S — Business Command Centre</title>
 
 <style>
 :root {
-  --cyan:#65eaff;
+  --bg:#050914;
+  --panel:rgba(12,21,39,.82);
+  --panel2:rgba(16,29,51,.75);
+  --cyan:#61eaff;
   --blue:#258cff;
   --purple:#a78bfa;
-  --green:#50f5bd;
-  --bg:#030814;
-  --panel:rgba(8,20,39,.88);
-  --line:rgba(101,234,255,.22);
-  --text:#eafaff;
-  --muted:#829ab8;
+  --green:#48e9b2;
+  --orange:#ffbd69;
+  --red:#ff657e;
+  --text:#eaf5ff;
+  --muted:#8195b2;
+  --line:rgba(105,190,255,.15);
 }
 
-* {box-sizing:border-box}
+*{box-sizing:border-box}
 
-body {
-  margin:0;
-  min-height:100vh;
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 35%,#103b68 0%,transparent 45%),
-    radial-gradient(ellipse at 85% 80%,#21154b 0%,transparent 35%),
-    #030814;
-  overflow-x:hidden;
+body{
+ margin:0;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 55% 35%,#102d50 0%,transparent 48%),
+ radial-gradient(ellipse at 90% 90%,#21113d 0%,transparent 40%),
+ var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
 }
 
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.6;
-  background-image:
-    linear-gradient(#65eaff0a 1px,transparent 1px),
-    linear-gradient(90deg,#65eaff0a 1px,transparent 1px);
-  background-size:40px 40px;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.25;
+ background-image:
+ linear-gradient(#6ceaff0b 1px,transparent 1px),
+ linear-gradient(90deg,#6ceaff0b 1px,transparent 1px);
+ background-size:35px 35px;
+ z-index:0;
 }
 
-.app {
-  max-width:1300px;
-  margin:auto;
-  padding:22px;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+.app{
+ position:relative;
+ z-index:1;
+ display:grid;
+ grid-template-columns:235px minmax(0,1fr);
+ min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ position:sticky;
+ top:0;
+ height:100vh;
+ padding:24px 15px;
+ background:rgba(4,11,24,.88);
+ border-right:1px solid var(--line);
+ display:flex;
+ flex-direction:column;
+ z-index:5;
+ backdrop-filter:blur(20px);
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:4px 10px 27px;
+ border-bottom:1px solid var(--line);
+}
+
+.logo{
+ width:42px;
+ height:42px;
+ border:1px solid var(--cyan);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:24px;
+ color:white;
+ background:radial-gradient(circle,#17649a,#071426);
+ box-shadow:0 0 25px #35cfff55;
+}
+
+.brand h1{
+ margin:0;
+ font-size:16px;
+ letter-spacing:4px;
+}
+
+.brand small{
+ display:block;
+ margin-top:5px;
+ font-size:8px;
+ letter-spacing:2px;
+ color:var(--muted);
+}
+
+.nav-label{
+ margin:25px 10px 10px;
+ color:#536c89;
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+.nav{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+}
+
+.nav button{
+ text-align:left;
+ border:1px solid transparent;
+ color:#91a6c2;
+ background:transparent;
+ padding:12px;
+ border-radius:10px;
+ font-size:12px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ transition:.2s;
+}
+
+.nav button:hover,
+.nav button.active{
+ background:linear-gradient(90deg,#12335399,#13234355);
+ border-color:#56d9ff30;
+ color:var(--cyan);
+}
+
+.nav-icon{
+ width:20px;
+ text-align:center;
+ font-size:16px;
+}
+
+.sidebar-bottom{
+ margin-top:auto;
+ padding:13px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:#0c192c;
+}
+
+.sidebar-bottom small{
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.sidebar-bottom strong{
+ display:block;
+ margin-top:8px;
+ font-size:12px;
+}
+
+/* MAIN */
+
+.main{
+ min-width:0;
+ padding:24px 27px 35px;
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding-bottom:20px;
+ border-bottom:1px solid var(--line);
+}
+
+.page-title h2{
+ margin:0;
+ font-size:20px;
+ letter-spacing:1px;
+}
+
+.page-title p{
+ color:var(--muted);
+ font-size:11px;
+ margin:7px 0 0;
+}
+
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.status-pill{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ border:1px solid #48e9b233;
+ background:#48e9b20b;
+ color:var(--green);
+ padding:9px 12px;
+ border-radius:30px;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.dot{
+ width:7px;
+ height:7px;
+ background:var(--green);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--green);
+ animation:blink 1.5s infinite;
+}
+
+@keyframes blink{50%{opacity:.3}}
+
+select{
+ background:#101d32;
+ color:var(--text);
+ border:1px solid var(--line);
+ padding:9px;
+ border-radius:9px;
+ font-size:11px;
+}
+
+/* COMMON PANELS */
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ backdrop-filter:blur(18px);
+ box-shadow:0 15px 50px #0002;
+}
+
+.panel-head{
+ padding:17px 19px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.panel-head h3{
+ margin:0;
+ font-size:11px;
+ letter-spacing:1.5px;
+ font-weight:600;
+}
+
+.panel-head span{
+ color:var(--muted);
+ font-size:9px;
+}
+
+.section{
+ display:none;
+ animation:appear .35s ease;
+}
+
+.section.active{display:block}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* OVERVIEW */
+
+.overview-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1.3fr) minmax(290px,.8fr);
+ gap:17px;
+ margin-top:20px;
+}
+
+.reactor-panel{
+ min-height:440px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.reactor-panel:before{
+ content:"";
+ position:absolute;
+ width:420px;
+ height:420px;
+ border-radius:50%;
+ background:#1489d515;
+ filter:blur(65px);
+}
+
+.reactor-wrap{
+ position:relative;
+ width:min(300px,72vw);
+ aspect-ratio:1;
+ display:grid;
+ place-items:center;
+ isolation:isolate;
+ margin:5px 0 20px;
+}
+
+.orbit{
+ position:absolute;
+ inset:1%;
+ border:1px solid #5deaff55;
+ border-radius:50%;
+ animation:spin 22s linear infinite;
+}
+
+.orbit:before,.orbit:after{
+ content:"";
+ position:absolute;
+ width:7px;height:7px;
+ border-radius:50%;
+ background:var(--cyan);
+ box-shadow:0 0 16px var(--cyan);
+ top:10%;left:23%;
+}
+
+.orbit:after{
+ top:auto;left:auto;
+ bottom:12%;right:15%;
+ background:var(--purple);
+ box-shadow:0 0 16px var(--purple);
+}
+
+.orbit.two{
+ inset:9%;
+ border-style:dashed;
+ border-color:#a78bfa66;
+ animation:spin 32s linear infinite reverse;
+}
+
+.orbit.three{
+ inset:19%;
+ border:2px solid #65eaff66;
+ animation:spin 12s linear infinite;
+}
+
+.hud{
+ position:absolute;
+ inset:-7%;
+ border-radius:50%;
+ background:repeating-conic-gradient(
+ transparent 0deg 5deg,
+ #61eaff66 5.3deg 5.7deg,
+ transparent 6deg 12deg
+ );
+ mask:radial-gradient(transparent 68%,black 69%,black 71%,transparent 72%);
+ animation:spin 45s linear infinite;
+}
+
+.core{
+ width:46%;
+ aspect-ratio:1;
+ border-radius:50%;
+ position:relative;
+ display:grid;
+ place-items:center;
+ background:
+ radial-gradient(circle,#fff 0%,#b8faff 4%,#42c8ff 15%,#1476c7 38%,#09284e 72%,#030914 100%);
+ box-shadow:
+ 0 0 35px #61eaffaa,
+ 0 0 85px #258cff88,
+ 0 0 145px #258cff44,
+ inset 0 0 30px #d8ffff88;
+ z-index:2;
+ transition:.12s;
+}
+
+.core:before{
+ content:"";
+ position:absolute;
+ inset:-14%;
+ border:2px solid #6beaff88;
+ border-radius:50%;
+ box-shadow:0 0 24px #61eaff44;
+}
+
+.core:after{
+ content:"";
+ position:absolute;
+ inset:14%;
+ border:1px solid #ffffff99;
+ border-radius:50%;
+ background:radial-gradient(circle,#ffffff22,transparent);
+}
+
+.core-symbol{
+ z-index:3;
+ font-size:35px;
+ text-shadow:0 0 18px white;
+}
+
+.scan{
+ position:absolute;
+ width:100%;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+ box-shadow:0 0 14px var(--cyan);
+ animation:scan 4s ease-in-out infinite;
+ z-index:4;
+}
+
+@keyframes scan{
+ 0%,100%{transform:translateY(-100px);opacity:0}
+ 50%{transform:translateY(100px);opacity:1}
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.reactor-wrap.voice-active .core{
+ transform:scale(var(--beat,1));
+ filter:brightness(1.4);
+}
+
+.reactor-wrap.voice-active .orbit{animation-duration:5s}
+.reactor-wrap.voice-active .orbit.two{animation-duration:8s}
+
+.ripple{
+ position:absolute;
+ inset:8%;
+ border:2px solid var(--cyan);
+ border-radius:50%;
+ opacity:0;
+ pointer-events:none;
+}
+
+.voice-active .ripple{
+ animation:ripple 1.5s ease-out infinite;
+}
+
+.voice-active .ripple:nth-child(2){animation-delay:.5s;border-color:var(--purple)}
+.voice-active .ripple:nth-child(3){animation-delay:1s}
+
+@keyframes ripple{
+ from{transform:scale(.85);opacity:.8}
+ to{transform:scale(1.8);opacity:0}
+}
+
+.reactor-label{
+ text-align:center;
+ z-index:2;
+}
+
+.reactor-label small{
+ color:var(--cyan);
+ font-size:9px;
+ letter-spacing:4px;
+}
+
+.reactor-label h2{
+ font-size:24px;
+ font-weight:500;
+ letter-spacing:3px;
+ margin:10px 0;
+}
+
+.reactor-label p{
+ color:var(--muted);
+ font-size:11px;
+ margin:0;
+}
+
+.reactor-footer{
+ display:flex;
+ gap:25px;
+ margin-top:24px;
+ z-index:2;
+}
+
+.reactor-footer div{text-align:center}
+.reactor-footer strong{display:block;font-size:11px}
+.reactor-footer small{color:var(--muted);font-size:8px;letter-spacing:1px}
+
+/* AI CHAT */
+
+.chat-panel{
+ display:flex;
+ flex-direction:column;
+ min-height:440px;
+ max-height:530px;
+}
+
+.chat-messages{
+ padding:15px;
+ overflow:auto;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ min-height:240px;
+}
+
+.welcome{
+ margin:auto;
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+.welcome strong{
+ display:block;
+ font-size:18px;
+ color:var(--text);
+ margin:10px;
+}
+
+.msg{
+ max-width:95%;
+ border-radius:12px;
+ padding:11px 13px;
+ font-size:12px;
+ line-height:1.6;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.msg.user{
+ align-self:flex-end;
+ background:#15456b;
+ border:1px solid #3c8bc1;
+}
+
+.msg.ai{
+ align-self:flex-start;
+ background:#14253c;
+ border:1px solid var(--line);
+}
+
+.msg-label{
+ color:var(--cyan);
+ font-size:9px;
+ letter-spacing:2px;
+ margin-bottom:5px;
+}
+
+.play-reply{
+ margin-top:8px;
+ font-size:10px;
+ padding:6px 9px;
+}
+
+.composer{
+ padding:12px;
+ border-top:1px solid var(--line);
+}
+
+.entry{
+ display:flex;
+ gap:7px;
+ align-items:flex-end;
+}
+
+textarea{
+ flex:1;
+ min-width:0;
+ resize:none;
+ min-height:43px;
+ max-height:110px;
+ padding:12px;
+ color:white;
+ background:#060e1c;
+ border:1px solid var(--line);
+ border-radius:10px;
+ outline:none;
+ font-size:12px;
+}
+
+textarea:focus{border-color:var(--cyan)}
+
+.btn{
+ color:var(--text);
+ background:#13233a;
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:10px 12px;
+ font-size:11px;
+ transition:.2s;
+}
+
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.primary{
+ background:linear-gradient(120deg,var(--cyan),var(--blue));
+ color:#041321;
+ border:0;
+ font-weight:bold;
+}
+
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.chat-tools{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:9px;
+ gap:7px;
+}
+
+.chat-tools button{font-size:9px;padding:7px 9px}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;
+ margin-top:18px;
+}
+
+.stat{
+ padding:17px;
+ position:relative;
+ overflow:hidden;
+}
+
+.stat:after{
+ content:"";
+ position:absolute;
+ width:70px;height:70px;
+ border-radius:50%;
+ right:-25px;bottom:-35px;
+ background:#40cfff12;
+ filter:blur(8px);
+}
+
+.stat-label{
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.stat-value{
+ margin-top:12px;
+ font-size:24px;
+ font-weight:600;
+}
+
+.stat-note{
+ margin-top:6px;
+ font-size:9px;
+ color:var(--muted);
+}
+
+.stat-note.green{color:var(--green)}
+
+/* LOWER GRID */
+
+.lower-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+ margin-top:18px;
+}
+
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ padding:15px;
+}
+
+.quick{
+ text-align:left;
+ padding:15px;
+ background:#101e33;
+ border:1px solid var(--line);
+ border-radius:12px;
+ color:var(--text);
+ transition:.2s;
+}
+
+.quick:hover{
+ border-color:var(--cyan);
+ transform:translateY(-2px);
+}
+
+.quick span{font-size:20px}
+.quick strong{display:block;font-size:11px;margin-top:10px}
+.quick small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+
+.activity{
+ padding:10px 17px;
+}
+
+.activity-item{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:12px 0;
+ border-bottom:1px solid #ffffff0a;
+}
+
+.activity-item:last-child{border:0}
+.activity-icon{
+ width:30px;height:30px;
+ display:grid;place-items:center;
+ background:#1c3450;
+ border-radius:9px;
+ font-size:14px;
+}
+
+.activity-item strong{display:block;font-size:11px}
+.activity-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+
+/* WORKSPACE */
+
+.workspace{
+ margin-top:22px;
+}
+
+.workspace-intro{
+ padding:22px;
+ margin-bottom:17px;
+}
+
+.workspace-intro h2{
+ font-size:21px;
+ letter-spacing:1px;
+ margin:0;
+}
+
+.workspace-intro p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.7;
+ max-width:650px;
+}
+
+.workspace-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+
+.feature{
+ padding:20px;
+ min-height:155px;
+}
+
+.feature-icon{font-size:24px}
+.feature h3{font-size:13px;margin:15px 0 8px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.6}
+.feature button{margin-top:8px}
+
+.empty-state{
+ text-align:center;
+ padding:55px 20px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+.empty-state strong{
+ display:block;
+ color:var(--text);
+ font-size:17px;
+ margin-bottom:10px;
+}
+
+footer{
+ text-align:center;
+ padding:30px 10px 5px;
+ color:#506783;
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+/* MOBILE */
+
+.mobile-menu{display:none}
+
+@media(max-width:1050px){
+ .app{grid-template-columns:190px minmax(0,1fr)}
+ .main{padding:20px}
+ .overview-grid{grid-template-columns:1fr}
+ .chat-panel{min-height:400px}
+ .reactor-panel{min-height:390px}
+}
+
+@media(max-width:700px){
+ .app{display:block}
+ .sidebar{
   position:relative;
-  z-index:1;
-}
-
-/* HEADER */
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding-bottom:20px;
-  border-bottom:1px solid var(--line);
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
-.logo {
-  width:46px;
-  height:46px;
-  border:1px solid var(--cyan);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:white;
-  font-size:24px;
-  box-shadow:0 0 25px #36caff66;
-  background:radial-gradient(circle,#164d77,#07172c);
-}
-
-h1 {
-  margin:0;
-  font-size:19px;
-  letter-spacing:5px;
-}
-
-.subtitle {
-  margin-top:5px;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2.5px;
-}
-
-select,button {
-  background:#0c1b30;
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:10px;
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-  transition:.2s;
-}
-
-button:hover {
-  border-color:var(--cyan);
-  color:var(--cyan);
-}
-
-/* STATUS */
-
-.status {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:18px 3px;
-  color:var(--green);
-  font-size:11px;
-  letter-spacing:1.5px;
-}
-
-.dot {
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 15px var(--green);
-  animation:blink 1.5s infinite;
-}
-
-@keyframes blink {
-  50% {opacity:.3}
-}
-
-/* DASHBOARD */
-
-.dashboard {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 400px;
-  gap:25px;
-  align-items:center;
-}
-
-.stage {
-  min-height:600px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  position:relative;
-}
-
-/* REACTOR CORE */
-
-.core-wrap {
-  width:min(350px,76vw);
-  aspect-ratio:1;
-  position:relative;
-  display:grid;
-  place-items:center;
-  isolation:isolate;
-  margin-bottom:35px;
-}
-
-.orbit {
-  position:absolute;
-  inset:2%;
-  border:1px solid #65eaff55;
-  border-radius:50%;
-  animation:spin 25s linear infinite;
-}
-
-.orbit:before,
-.orbit:after {
-  content:"";
-  position:absolute;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--cyan);
-  box-shadow:0 0 18px var(--cyan);
-  top:12%;
-  left:20%;
-}
-
-.orbit:after {
-  top:auto;
-  left:auto;
-  bottom:15%;
-  right:13%;
-  background:var(--purple);
-  box-shadow:0 0 18px var(--purple);
-}
-
-.orbit.two {
-  inset:10%;
-  border-style:dashed;
-  border-color:#a78bfa66;
-  animation:spin 35s linear infinite reverse;
-}
-
-.orbit.three {
-  inset:20%;
-  border:2px solid #65eaff88;
-  box-shadow:0 0 20px #65eaff22;
-  animation:spin 15s linear infinite;
-}
-
-.hud-ring {
-  position:absolute;
-  inset:-7%;
-  border-radius:50%;
-  background:repeating-conic-gradient(
-    from 0deg,
-    transparent 0deg 7deg,
-    #65eaff88 7.3deg 7.7deg,
-    transparent 8deg 15deg
-  );
-  mask:radial-gradient(
-    transparent 67%,
-    black 68%,
-    black 70%,
-    transparent 71%
-  );
-  animation:spin 45s linear infinite;
-}
-
-@keyframes spin {
-  to {transform:rotate(360deg)}
-}
-
-/* CENTRAL ENERGY CORE */
-
-.core {
-  width:48%;
-  aspect-ratio:1;
-  border-radius:50%;
-  position:relative;
-  display:grid;
-  place-items:center;
-  background:
-    radial-gradient(circle,
-      #eaffff 0%,
-      #65eaff 5%,
-      #218bdf 20%,
-      #104b84 42%,
-      #071b38 72%,
-      #030814 100%);
-  box-shadow:
-    0 0 30px #39c9f5aa,
-    0 0 75px #167fd877,
-    0 0 130px #276dba44,
-    inset 0 0 35px #b5f7ff88;
-  transition:filter .2s,transform .2s;
-  z-index:2;
-}
-
-.core:before {
-  content:"";
-  position:absolute;
-  inset:-13%;
-  border:2px solid #65eaff99;
-  border-radius:50%;
-  box-shadow:0 0 25px #65eaff55;
-}
-
-.core:after {
-  content:"";
-  position:absolute;
-  inset:13%;
-  border:1px solid #eaffff99;
-  border-radius:50%;
-  background:radial-gradient(circle,#ffffff22,transparent);
-}
-
-.core-symbol {
-  font-size:38px;
-  color:white;
-  z-index:3;
-  text-shadow:0 0 20px white;
-}
-
-/* VOICE REACTIVE WAVES */
-
-.voice-ripple {
-  position:absolute;
-  inset:8%;
-  border:2px solid var(--cyan);
-  border-radius:50%;
-  opacity:0;
-  pointer-events:none;
-}
-
-.voice-active .voice-ripple {
-  animation:ripple 1.7s ease-out infinite;
-}
-
-.voice-active .voice-ripple:nth-child(2) {
-  animation-delay:.55s;
-  border-color:var(--purple);
-}
-
-.voice-active .voice-ripple:nth-child(3) {
-  animation-delay:1.1s;
-}
-
-@keyframes ripple {
-  0% {
-    transform:scale(.85);
-    opacity:.8;
-  }
-  100% {
-    transform:scale(1.75);
-    opacity:0;
-  }
-}
-
-/* SCANNING LINE */
-
-.scan-line {
-  position:absolute;
   width:100%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
-  box-shadow:0 0 15px var(--cyan);
-  opacity:.7;
-  animation:scan 4s ease-in-out infinite;
-  z-index:4;
-  pointer-events:none;
-}
-
-@keyframes scan {
-  0%,100% {transform:translateY(-110px);opacity:0}
-  50% {transform:translateY(110px);opacity:1}
-}
-
-/* VOICE ANIMATION */
-
-.wave-bars {
-  position:absolute;
-  bottom:-38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  height:28px;
-  opacity:0;
-  transition:.3s;
-}
-
-.voice-active .wave-bars {
-  opacity:1;
-}
-
-.wave-bars span {
-  width:3px;
-  height:5px;
-  border-radius:5px;
-  background:var(--cyan);
-  box-shadow:0 0 10px var(--cyan);
-  animation:wave .55s ease-in-out infinite alternate;
-}
-
-.wave-bars span:nth-child(2n) {animation-delay:.2s}
-.wave-bars span:nth-child(3n) {animation-delay:.4s}
-
-@keyframes wave {
-  to {height:26px;filter:brightness(1.8)}
-}
-
-.core-wrap.beat .core {
-  filter:brightness(1.8);
-  transform:scale(1.09);
-  box-shadow:
-    0 0 50px #65eaff,
-    0 0 110px #168dff,
-    0 0 170px #168dff77;
-}
-
-.voice-active .orbit {animation-duration:5s}
-.voice-active .orbit.two {animation-duration:8s}
-
-/* HUD LABELS */
-
-.hud-label {
-  position:absolute;
-  color:#65eaff99;
-  font-size:8px;
-  letter-spacing:2px;
-  white-space:nowrap;
-}
-
-.hud-left {left:-25%;top:38%}
-.hud-right {right:-25%;top:38%}
-
-/* CORE TEXT */
-
-.caption {
-  text-align:center;
-}
-
-.eyebrow {
-  font-size:10px;
-  letter-spacing:4px;
-  color:var(--cyan);
-}
-
-.caption h2 {
-  font-weight:500;
-  font-size:25px;
-  letter-spacing:3px;
-  margin:12px 0;
-}
-
-.caption p {
-  font-size:12px;
-  color:var(--muted);
-}
-
-/* METRICS */
-
-.metrics {
-  display:flex;
-  gap:10px;
-  margin-top:25px;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-
-.metric {
-  border:1px solid var(--line);
-  background:#0c172b99;
-  border-radius:12px;
-  padding:12px 16px;
-  text-align:center;
-  min-width:105px;
-}
-
-.metric b {
-  display:block;
-  font-size:12px;
-}
-
-.metric span {
-  font-size:9px;
-  color:var(--muted);
-  letter-spacing:1.5px;
-}
-
-/* CHAT */
-
-.chat {
-  height:640px;
-  display:flex;
-  flex-direction:column;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:19px;
-  overflow:hidden;
-  box-shadow:0 20px 70px #0008;
-}
-
-.chat-header {
-  padding:18px;
-  border-bottom:1px solid var(--line);
-  font-size:11px;
-  letter-spacing:2px;
-}
-
-.chat-header span {
-  float:right;
-  color:var(--green);
-  font-size:10px;
-}
-
-.messages {
-  flex:1;
-  overflow:auto;
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.welcome {
-  text-align:center;
-  margin:auto;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-
-.welcome strong {
-  display:block;
-  font-size:20px;
-  color:var(--text);
-  margin:12px;
-}
-
-.msg {
-  max-width:92%;
-  padding:12px 14px;
-  border-radius:13px;
-  font-size:13px;
-  line-height:1.6;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.user {
-  align-self:flex-end;
-  background:#174c70;
-  border:1px solid #347aa0;
-}
-
-.ai {
-  align-self:flex-start;
-  background:#15273e;
-  border:1px solid var(--line);
-}
-
-.label {
-  font-size:9px;
-  color:var(--cyan);
-  letter-spacing:2px;
-  margin-bottom:6px;
-}
-
-/* INPUT */
-
-.composer {
+  height:auto;
   padding:13px;
-  border-top:1px solid var(--line);
-}
-
-.entry {
-  display:flex;
-  gap:8px;
-  align-items:flex-end;
-}
-
-textarea {
-  flex:1;
-  min-width:0;
-  resize:none;
-  min-height:44px;
-  max-height:120px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#050d1b;
-  color:white;
-  padding:12px;
-  font:13px Arial;
-  outline:none;
-}
-
-textarea:focus {
-  border-color:var(--cyan);
-}
-
-.send {
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  color:#061321;
-  border:0;
-  font-weight:bold;
-}
-
-.tools {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-top:10px;
-  flex-wrap:wrap;
-}
-
-.tools label {
+  border-right:0;
+  border-bottom:1px solid var(--line);
+ }
+ .brand{padding:0 5px 12px}
+ .nav-label,.sidebar-bottom{display:none}
+ .nav{
+  flex-direction:row;
+  overflow-x:auto;
+  padding-top:10px;
+ }
+ .nav button{
+  flex:0 0 auto;
+  padding:9px 11px;
   font-size:10px;
-  color:var(--muted);
+ }
+ .nav-icon{font-size:13px}
+ .main{padding:15px}
+ .topbar{align-items:flex-start}
+ .status-pill{font-size:8px}
+ .page-title h2{font-size:16px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .lower-grid{grid-template-columns:1fr}
+ .workspace-grid{grid-template-columns:1fr}
+ .reactor-panel{min-height:370px}
+ .reactor-wrap{width:245px}
+ .reactor-label h2{font-size:21px}
 }
 
-.small {
-  font-size:10px;
-  padding:7px 9px;
+@media(max-width:390px){
+ .main{padding:10px}
+ .top-actions{gap:5px}
+ .status-pill{padding:8px}
+ .reactor-wrap{width:220px}
+ .stat{padding:13px}
+ .stat-value{font-size:20px}
 }
 
-footer {
-  text-align:center;
-  color:#60758f;
-  font-size:9px;
-  letter-spacing:2px;
-  padding:20px;
-}
-
-@media(max-width:800px) {
-  .dashboard {grid-template-columns:1fr}
-  .stage {min-height:440px}
-  .core-wrap {width:260px}
-  .chat {height:540px}
-}
-
-@media(max-width:430px) {
-  .app {padding:13px}
-  h1 {font-size:16px}
-  .subtitle {font-size:8px}
-  .logo {width:39px;height:39px}
-  .stage {min-height:410px}
-  .core-wrap {width:235px}
-  .caption h2 {font-size:21px}
-  .hud-left {left:-18%}
-  .hud-right {right:-18%}
-  .hud-label {font-size:7px}
-  .chat {height:550px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-  }
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-<header>
-  <div class="brand">
-    <div class="logo">✦</div>
-    <div>
-      <h1>J.A.R.V.I.S</h1>
-      <div class="subtitle">PERSONAL AI OPERATING SYSTEM</div>
-    </div>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div>
+   <h1>J.A.R.V.I.S</h1>
+   <small>BUSINESS INTELLIGENCE</small>
+  </div>
+ </div>
+
+ <div class="nav-label">COMMAND CENTRE</div>
+
+ <nav class="nav">
+  <button class="active" data-page="overview">
+   <span class="nav-icon">⌂</span> Overview
+  </button>
+  <button data-page="intelligence">
+   <span class="nav-icon">◎</span> Intelligence
+  </button>
+  <button data-page="leads">
+   <span class="nav-icon">♙</span> Leads & CRM
+  </button>
+  <button data-page="websites">
+   <span class="nav-icon">◈</span> Website Factory
+  </button>
+  <button data-page="marketing">
+   <span class="nav-icon">✧</span> Marketing
+  </button>
+  <button data-page="projects">
+   <span class="nav-icon">▤</span> Projects
+  </button>
+  <button data-page="finance">
+   <span class="nav-icon">◇</span> Finance
+  </button>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <small>AI ENGINE</small>
+  <strong>GEMINI CONNECTED</strong>
+  <small style="display:block;margin-top:7px">JARVIS SYSTEM · V2.0</small>
+ </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+ <header class="topbar">
+  <div class="page-title">
+   <h2 id="pageTitle">Command Overview</h2>
+   <p id="pageDescription">Your business operations at a glance.</p>
   </div>
 
-  <select id="language">
-    <option value="en-US">English</option>
-    <option value="si-LK">සිංහල</option>
-  </select>
-</header>
+  <div class="top-actions">
+   <div class="status-pill">
+    <span class="dot"></span>
+    SYSTEM ONLINE
+   </div>
 
-<div class="status">
-  <span class="dot"></span>
-  <span id="status">SYSTEM ONLINE · READY</span>
-</div>
+   <select id="language">
+    <option value="en-US">EN</option>
+    <option value="si-LK">සිං</option>
+   </select>
+  </div>
+ </header>
 
-<main class="dashboard">
+ <!-- OVERVIEW -->
+ <section class="section active" id="overview">
 
-<section class="stage">
+  <div class="overview-grid">
 
-  <div class="core-wrap" id="coreWrap">
+   <div class="panel reactor-panel">
+    <div class="reactor-wrap" id="reactor">
 
-    <div class="orbit"></div>
-    <div class="orbit two"></div>
-    <div class="orbit three"></div>
+     <div class="orbit"></div>
+     <div class="orbit two"></div>
+     <div class="orbit three"></div>
+     <div class="hud"></div>
 
-    <div class="hud-ring"></div>
+     <div class="ripple"></div>
+     <div class="ripple"></div>
+     <div class="ripple"></div>
 
-    <div class="voice-ripple"></div>
-    <div class="voice-ripple"></div>
-    <div class="voice-ripple"></div>
+     <div class="scan"></div>
 
-    <div class="scan-line"></div>
-
-    <div class="hud-label hud-left">CORE ACTIVE</div>
-    <div class="hud-label hud-right">AI SYSTEM</div>
-
-    <div class="core" id="core">
+     <div class="core" id="core">
       <span class="core-symbol">✧</span>
+     </div>
     </div>
 
-    <div class="wave-bars">
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
+    <div class="reactor-label">
+     <small>ARTIFICIAL INTELLIGENCE</small>
+     <h2 id="coreTitle">AT YOUR SERVICE</h2>
+     <p id="coreSubtitle">Your business. Your intelligence. Your command.</p>
     </div>
 
-  </div>
+    <div class="reactor-footer">
+     <div>
+      <strong id="apiStatus">READY</strong>
+      <small>API STATUS</small>
+     </div>
+     <div>
+      <strong>GEMINI</strong>
+      <small>AI ENGINE</small>
+     </div>
+     <div>
+      <strong id="voiceStatus">READY</strong>
+      <small>VOICE SYSTEM</small>
+     </div>
+    </div>
+   </div>
 
-  <div class="caption">
-    <div class="eyebrow">J.A.R.V.I.S INTERFACE</div>
-    <h2 id="coreTitle">AT YOUR SERVICE</h2>
-    <p id="coreSub">Your intelligent assistant is standing by</p>
-  </div>
-
-  <div class="metrics">
-    <div class="metric">
-      <b id="apiStatus">CONNECTED</b>
-      <span>API STATUS</span>
+   <div class="panel chat-panel">
+    <div class="panel-head">
+     <h3>JARVIS COMMUNICATION</h3>
+     <span>ENCRYPTED SESSION</span>
     </div>
 
-    <div class="metric">
-      <b>GEMINI</b>
-      <span>AI ENGINE</span>
+    <div class="chat-messages" id="messages">
+     <div class="welcome">
+      <div style="font-size:27px;color:var(--cyan)">✦</div>
+      <strong>Good evening, Sir.</strong>
+      JARVIS business command is ready.
+      <br>What shall we accomplish today?
+     </div>
     </div>
 
-    <div class="metric">
-      <b id="voiceStatus">READY</b>
-      <span>VOICE SYSTEM</span>
-    </div>
-  </div>
+    <div class="composer">
+     <div class="entry">
+      <button class="btn" id="mic" title="Voice input">🎙</button>
+      <textarea id="prompt" rows="1" placeholder="Give JARVIS a command..."></textarea>
+      <button class="btn primary" id="send">➤</button>
+     </div>
 
-</section>
-
-<section class="chat">
-
-  <div class="chat-header">
-    SECURE COMMUNICATION
-    <span>● ONLINE</span>
-  </div>
-
-  <div class="messages" id="messages">
-    <div class="welcome">
-      <div style="font-size:30px;color:#65eaff">✦</div>
-      <strong>Good to see you.</strong>
-      I'm online and ready. What can I do for you?
-    </div>
-  </div>
-
-  <div class="composer">
-
-    <div class="entry">
-      <button id="mic" title="Voice input">🎙</button>
-
-      <textarea
-        id="prompt"
-        placeholder="Transmit a command to JARVIS…"
-        rows="1"
-      ></textarea>
-
-      <button class="send" id="send">➤</button>
-    </div>
-
-    <div class="tools">
-      <div>
-        <label>VOICE</label>
-
-        <select id="voice">
-          <option value="">System default</option>
-        </select>
-
-        <button id="autoVoice" class="small">
-          🔊 AUTO VOICE ON
-        </button>
+     <div class="chat-tools">
+      <div style="display:flex;gap:6px;align-items:center">
+       <select id="voice" style="max-width:120px">
+        <option value="">Default voice</option>
+       </select>
+       <button class="btn" id="autoVoice">🔊 Voice ON</button>
       </div>
-
-      <button id="clear" class="small">
-        ＋ New session
-      </button>
+      <button class="btn" id="clear">New session</button>
+     </div>
     </div>
+   </div>
 
   </div>
 
-</section>
+  <!-- METRICS -->
+  <div class="stats">
+
+   <div class="panel stat">
+    <div class="stat-label">TOTAL LEADS</div>
+    <div class="stat-value" id="leadMetric">—</div>
+    <div class="stat-note">CRM integration pending</div>
+   </div>
+
+   <div class="panel stat">
+    <div class="stat-label">ACTIVE PROJECTS</div>
+    <div class="stat-value" id="projectMetric">—</div>
+    <div class="stat-note">Project integration pending</div>
+   </div>
+
+   <div class="panel stat">
+    <div class="stat-label">MONTHLY REVENUE</div>
+    <div class="stat-value" id="revenueMetric">—</div>
+    <div class="stat-note">Payment integration pending</div>
+   </div>
+
+   <div class="panel stat">
+    <div class="stat-label">AI STATUS</div>
+    <div class="stat-value" style="color:var(--green)">ACTIVE</div>
+    <div class="stat-note green">Gemini connection available</div>
+   </div>
+
+  </div>
+
+  <!-- LOWER -->
+  <div class="lower-grid">
+
+   <div class="panel">
+    <div class="panel-head">
+     <h3>QUICK COMMANDS</h3>
+     <span>AI OPERATIONS</span>
+    </div>
+
+    <div class="quick-grid">
+     <button class="quick" data-command="Help me research potential small business clients in the USA that may need professional websites.">
+      <span>◎</span>
+      <strong>Find potential clients</strong>
+      <small>Business research</small>
+     </button>
+
+     <button class="quick" data-command="Help me create a professional website for a new client. Ask me for the necessary details.">
+      <span>◈</span>
+      <strong>Build a website</strong>
+      <small>Website generation</small>
+     </button>
+
+     <button class="quick" data-command="Create a professional Instagram marketing campaign for my digital agency.">
+      <span>✧</span>
+      <strong>Create marketing</strong>
+      <small>Social media content</small>
+     </button>
+
+     <button class="quick" data-command="Help me create a professional sales proposal for a potential website client.">
+      <span>▤</span>
+      <strong>Prepare a proposal</strong>
+      <small>Sales assistant</small>
+     </button>
+    </div>
+   </div>
+
+   <div class="panel">
+    <div class="panel-head">
+     <h3>SYSTEM ACTIVITY</h3>
+     <span>LOCAL SESSION</span>
+    </div>
+
+    <div class="activity" id="activity">
+     <div class="activity-item">
+      <div class="activity-icon">✦</div>
+      <div>
+       <strong>JARVIS initialized</strong>
+       <small>Command centre ready</small>
+      </div>
+     </div>
+     <div class="activity-item">
+      <div class="activity-icon">◈</div>
+      <div>
+       <strong>Gemini interface configured</strong>
+       <small>Backend endpoint: /api/chat</small>
+      </div>
+     </div>
+    </div>
+   </div>
+
+  </div>
+ </section>
+
+ <!-- INTELLIGENCE -->
+ <section class="section" id="intelligence">
+  <div class="workspace">
+   <div class="panel workspace-intro">
+    <h2>Business Intelligence</h2>
+    <p>Research potential customers, understand markets and identify opportunities for your digital agency. Ask JARVIS to help investigate a market or business category.</p>
+    <button class="btn primary" data-command="Help me research the best small business industries in the USA that could benefit from professional websites. Give me a research strategy and explain how to verify prospects.">Start research ↗</button>
+   </div>
+
+   <div class="workspace-grid">
+    <div class="panel feature">
+     <div class="feature-icon">◎</div>
+     <h3>Market Research</h3>
+     <p>Explore industries, locations, competitors and website opportunities.</p>
+     <button class="btn" data-command="Help me perform market research for my digital agency targeting businesses in the USA.">Explore market</button>
+    </div>
+
+    <div class="panel feature">
+     <div class="feature-icon">⌕</div>
+     <h3>Business Prospecting</h3>
+     <p>Develop search strategies for finding relevant businesses and verifying their details.</p>
+     <button class="btn" data-command="Create a prospecting strategy to find restaurants, salons, gyms and hotels that may need websites in the USA.">Find prospects</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- LEADS -->
+ <section class="section" id="leads">
+  <div class="workspace">
+   <div class="panel workspace-intro">
+    <h2>Leads & Customer Relationship Management</h2>
+    <p>Prepare prospect lists, organize customer information and create personalized outreach. Your current backend does not yet save CRM records.</p>
+    <button class="btn primary" data-command="Design a CRM workflow for my digital agency. Include prospect name, business, website, contact details, status, estimated project value and next follow-up.">Design CRM workflow ↗</button>
+   </div>
+
+   <div class="workspace-grid">
+    <div class="panel feature">
+     <div class="feature-icon">♙</div>
+     <h3>Lead Discovery</h3>
+     <p>Research potential customers and identify opportunities.</p>
+     <button class="btn" data-command="Help me find and qualify potential website design clients.">Research leads</button>
+    </div>
+
+    <div class="panel feature">
+     <div class="feature-icon">✉</div>
+     <h3>Sales Outreach</h3>
+     <p>Draft tailored introductions, proposals and follow-up messages.</p>
+     <button class="btn" data-command="Write a professional personalized outreach message for a small business that might need a website.">Create outreach</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- WEBSITES -->
+ <section class="section" id="websites">
+  <div class="workspace">
+   <div class="panel workspace-intro">
+    <h2>Website Factory</h2>
+    <p>Use JARVIS to plan, write and generate professional websites for your agency clients. Review generated work before publishing.</p>
+    <button class="btn primary" data-command="I want to create a professional website for a client. Guide me through the requirements and then generate the complete website code.">Initialize website project ↗</button>
+   </div>
+
+   <div class="workspace-grid">
+    <div class="panel feature">
+     <div class="feature-icon">◈</div>
+     <h3>Website Generator</h3>
+     <p>Generate responsive HTML, CSS and JavaScript websites.</p>
+     <button class="btn" data-command="Help me build a premium responsive website for a business client.">Create website</button>
+    </div>
+
+    <div class="panel feature">
+     <div class="feature-icon">⌘</div>
+     <h3>Website Audit</h3>
+     <p>Prepare a website improvement checklist and quality review.</p>
+     <button class="btn" data-command="Give me a professional website audit checklist covering mobile design, accessibility, performance, SEO and conversion.">Audit checklist</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- MARKETING -->
+ <section class="section" id="marketing">
+  <div class="workspace">
+   <div class="panel workspace-intro">
+    <h2>Marketing Command</h2>
+    <p>Prepare social media strategies, captions, campaign ideas and content calendars for your digital agency.</p>
+    <button class="btn primary" data-command="Create a 30-day Instagram and Facebook content strategy for my digital agency.">Create campaign ↗</button>
+   </div>
+
+   <div class="workspace-grid">
+    <div class="panel feature">
+     <div class="feature-icon">✧</div>
+     <h3>Social Media Studio</h3>
+     <p>Create captions, post concepts, promotional content and campaign plans.</p>
+     <button class="btn" data-command="Create five professional Instagram post ideas for my digital agency.">Create content</button>
+    </div>
+
+    <div class="panel feature">
+     <div class="feature-icon">◉</div>
+     <h3>Campaign Planner</h3>
+     <p>Plan marketing campaigns and track the work required to publish them.</p>
+     <button class="btn" data-command="Create a weekly social media marketing calendar for my agency.">Plan campaign</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PROJECTS -->
+ <section class="section" id="projects">
+  <div class="workspace">
+   <div class="panel workspace-intro">
+    <h2>Project Operations</h2>
+    <p>Plan client projects, define milestones, prepare delivery checklists and organize your workflow.</p>
+    <button class="btn primary" data-command="Create a professional project management workflow for my digital agency, from client onboarding to final website delivery.">Create workflow ↗</button>
+   </div>
+
+   <div class="workspace-grid">
+    <div class="panel feature">
+     <div class="feature-icon">▤</div>
+     <h3>Project Planning</h3>
+     <p>Break client projects into milestones and actionable tasks.</p>
+     <button class="btn" data-command="Create a website development project plan with milestones and tasks.">Plan project</button>
+    </div>
+
+    <div class="panel feature">
+     <div class="feature-icon">✓</div>
+     <h3>Quality Assurance</h3>
+     <p>Prepare testing and delivery checklists for client websites.</p>
+     <button class="btn" data-command="Create a website launch quality assurance checklist.">Review checklist</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- FINANCE -->
+ <section class="section" id="finance">
+  <div class="workspace">
+   <div class="panel workspace-intro">
+    <h2>Finance & Business Reports</h2>
+    <p>Prepare estimates, invoices, project budgets and business reports. Actual payment collection and financial records require a connected payment or accounting system.</p>
+    <button class="btn primary" data-command="Design a simple financial tracking system for my digital agency. Include client invoices, project estimates, expenses and payment status.">Design finance workflow ↗</button>
+   </div>
+
+   <div class="workspace-grid">
+    <div class="panel feature">
+     <div class="feature-icon">◇</div>
+     <h3>Project Estimates</h3>
+     <p>Prepare professional project quotations and pricing breakdowns.</p>
+     <button class="btn" data-command="Create a professional website design quotation template.">Create estimate</button>
+    </div>
+
+    <div class="panel feature">
+     <div class="feature-icon">▥</div>
+     <h3>Business Reporting</h3>
+     <p>Prepare reports for projects, sales, expenses and business performance.</p>
+     <button class="btn" data-command="Create a monthly digital agency business report template.">Create report</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <footer>J.A.R.V.I.S · BUSINESS COMMAND CENTRE · V2.0</footer>
+
 </main>
-
-<footer>J.A.R.V.I.S · PERSONAL AI COMMAND CENTRE</footer>
-
 </div>
 
 <script>
@@ -778,453 +1271,372 @@ let busy = false;
 let autoVoice = true;
 let voices = [];
 
-const coreWrap = $('coreWrap');
-
-/* CORE STATES */
-
-function mode(type,title,subtitle) {
-  $('core').className = 'core ' + (type || '');
-  $('coreTitle').textContent = title;
-  $('coreSub').textContent = subtitle;
-
-  $('voiceStatus').textContent =
-    type === 'listening' ? 'LISTENING' :
-    type === 'thinking' ? 'PROCESSING' :
-    type === 'speaking' ? 'SPEAKING' : 'READY';
-}
-
-/* VOICE LIST */
-
-function loadVoices() {
-  if (!('speechSynthesis' in window)) return;
-
-  voices = speechSynthesis.getVoices();
-
-  const old = $('voice').value;
-
-  $('voice').innerHTML =
-    '<option value="">System default</option>';
-
-  voices.forEach((v,i) => {
-    const option = document.createElement('option');
-    option.value = i;
-    option.textContent = v.name + ' · ' + v.lang;
-    $('voice').appendChild(option);
-  });
-
-  $('voice').value = old;
-}
-
-/* SPEECH SYNTHESIS */
-
-function speak(text) {
-
-  if (!('speechSynthesis' in window)) {
-    $('status').textContent = 'VOICE NOT SUPPORTED';
-    return;
-  }
-
-  speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-
-  utterance.lang = $('language').value;
-  utterance.rate = 1;
-  utterance.pitch = 1;
-
-  if ($('voice').value !== '') {
-    utterance.voice = voices[Number($('voice').value)];
-  }
-
-  utterance.onstart = () => {
-    coreWrap.classList.add('voice-active');
-
-    $('status').textContent = 'JARVIS VOICE ACTIVE';
-
-    mode(
-      'speaking',
-      'SPEAKING',
-      'JARVIS is transmitting voice'
-    );
-  };
-
-  utterance.onboundary = () => {
-
-    coreWrap.classList.remove('beat');
-
-    void coreWrap.offsetWidth;
-
-    coreWrap.classList.add('beat');
-  };
-
-  utterance.onend = () => {
-    coreWrap.classList.remove(
-      'voice-active',
-      'beat'
-    );
-
-    $('status').textContent = 'SYSTEM ONLINE · READY';
-
-    mode(
-      '',
-      'AT YOUR SERVICE',
-      'Your intelligent assistant is standing by'
-    );
-  };
-
-  utterance.onerror = () => {
-    coreWrap.classList.remove(
-      'voice-active',
-      'beat'
-    );
-
-    mode(
-      '',
-      'AT YOUR SERVICE',
-      'Your intelligent assistant is standing by'
-    );
-  };
-
-  speechSynthesis.speak(utterance);
-}
-
-/* CHAT MESSAGES */
-
-function addMessage(type,text) {
-
-  const welcome = document.querySelector('.welcome');
-
-  if (welcome) welcome.remove();
-
-  const element = document.createElement('div');
-
-  element.className = 'msg ' + type;
-
-  if (type === 'ai') {
-
-    const label = document.createElement('div');
-
-    label.className = 'label';
-    label.textContent = 'J.A.R.V.I.S';
-
-    element.appendChild(label);
-  }
-
-  const body = document.createElement('div');
-
-  body.textContent = text;
-
-  element.appendChild(body);
-
-  if (type === 'ai') {
-
-    const play = document.createElement('button');
-
-    play.className = 'small';
-    play.style.marginTop = '10px';
-    play.textContent = '🔊 Play reply';
-
-    play.onclick = () => speak(text);
-
-    element.appendChild(play);
-  }
-
-  $('messages').appendChild(element);
-
-  $('messages').scrollTop =
-    $('messages').scrollHeight;
-}
-
-/* SEND COMMAND TO AI BACKEND */
-
-async function ask(text) {
-
-  if (!text.trim() || busy) return;
-
-  busy = true;
-  $('send').disabled = true;
-
-  addMessage('user',text);
-
-  history.push({
-    role:'user',
-    text:text
-  });
-
-  $('prompt').value = '';
-
-  $('status').textContent = 'PROCESSING COMMAND';
-
-  mode(
-    'thinking',
-    'PROCESSING',
-    'JARVIS is analysing your request'
-  );
-
-  const loading = document.createElement('div');
-
-  loading.className = 'msg ai';
-  loading.textContent = 'JARVIS is thinking…';
-
-  $('messages').appendChild(loading);
-
-  try {
-
-    const response = await fetch('/api/chat', {
-
-      method:'POST',
-
-      headers:{
-        'Content-Type':'application/json'
-      },
-
-      body:JSON.stringify({
-
-        message:text,
-
-        history:history.slice(-16),
-
-        language:$('language').value
-
-      })
-
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'API request failed');
-    }
-
-    const reply =
-      data.reply || 'I could not generate a response.';
-
-    loading.remove();
-
-    addMessage('ai',reply);
-
-    history.push({
-      role:'assistant',
-      text:reply
-    });
-
-    $('apiStatus').textContent = 'CONNECTED';
-
-    $('status').textContent = 'SYSTEM ONLINE · READY';
-
-    mode(
-      '',
-      'AT YOUR SERVICE',
-      'Your intelligent assistant is standing by'
-    );
-
-    if (autoVoice) speak(reply);
-
-  } catch(error) {
-
-    loading.remove();
-
-    addMessage(
-      'ai',
-      'Connection error: ' + error.message +
-      '. Check your Cloudflare /api/chat function and Gemini API secret.'
-    );
-
-    $('apiStatus').textContent = 'CHECK API';
-
-    $('status').textContent = 'CONNECTION NEEDS ATTENTION';
-
-    mode(
-      '',
-      'CONNECTION ISSUE',
-      'Check your API configuration'
-    );
-
-  } finally {
-
-    busy = false;
-    $('send').disabled = false;
-
-  }
-}
-
-/* SEND BUTTON */
-
-$('send').onclick = () => {
-  ask($('prompt').value);
+const reactor = $('reactor');
+const defaultTitle = 'AT YOUR SERVICE';
+const defaultSubtitle = 'Your business. Your intelligence. Your command.';
+
+/* NAVIGATION */
+
+const pageInfo = {
+ overview:['Command Overview','Your business operations at a glance.'],
+ intelligence:['Business Intelligence','Research markets and discover opportunities.'],
+ leads:['Leads & CRM','Manage prospects and customer relationships.'],
+ websites:['Website Factory','Create and prepare professional client websites.'],
+ marketing:['Marketing Command','Create campaigns and social media content.'],
+ projects:['Project Operations','Organize projects and client delivery.'],
+ finance:['Finance & Reports','Manage estimates and business reporting.']
 };
 
-/* ENTER TO SEND */
+document.querySelectorAll('[data-page]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const page=button.dataset.page;
 
-$('prompt').addEventListener('keydown',e => {
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
 
-  if (e.key === 'Enter' && !e.shiftKey) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  $(page).classList.add('active');
 
-    e.preventDefault();
+  $('pageTitle').textContent=pageInfo[page][0];
+  $('pageDescription').textContent=pageInfo[page][1];
 
-    ask($('prompt').value);
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+});
 
+/* REACTOR STATE */
+
+function mode(type,title,subtitle){
+ $('coreTitle').textContent=title;
+ $('coreSubtitle').textContent=subtitle;
+ $('voiceStatus').textContent=
+  type==='listening'?'LISTENING':
+  type==='thinking'?'PROCESSING':
+  type==='speaking'?'SPEAKING':'READY';
+
+ if(type==='listening'||type==='speaking'){
+  reactor.classList.add('voice-active');
+ }else{
+  reactor.classList.remove('voice-active');
+ }
+}
+
+function resetMode(){
+ mode('',defaultTitle,defaultSubtitle);
+}
+
+/* ACTIVITY */
+
+function addActivity(title,description,icon='✦'){
+ const item=document.createElement('div');
+ item.className='activity-item';
+
+ const symbol=document.createElement('div');
+ symbol.className='activity-icon';
+ symbol.textContent=icon;
+
+ const content=document.createElement('div');
+ const strong=document.createElement('strong');
+ strong.textContent=title;
+
+ const small=document.createElement('small');
+ small.textContent=description;
+
+ content.append(strong,small);
+ item.append(symbol,content);
+
+ $('activity').prepend(item);
+
+ while($('activity').children.length>8){
+  $('activity').lastElementChild.remove();
+ }
+}
+
+/* VOICES */
+
+function loadVoices(){
+ if(!('speechSynthesis' in window))return;
+
+ voices=speechSynthesis.getVoices();
+ const old=$('voice').value;
+
+ $('voice').innerHTML='<option value="">Default voice</option>';
+
+ voices.forEach((voice,index)=>{
+  const option=document.createElement('option');
+  option.value=index;
+  option.textContent=voice.name+' · '+voice.lang;
+  $('voice').appendChild(option);
+ });
+
+ $('voice').value=old;
+}
+
+if('speechSynthesis' in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+/* SPEECH */
+
+function speak(text){
+ if(!('speechSynthesis' in window)){
+  $('apiStatus').textContent='VOICE ERROR';
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=$('language').value;
+ utterance.rate=1;
+ utterance.pitch=1;
+
+ if($('voice').value!==''){
+  utterance.voice=voices[Number($('voice').value)];
+ }
+
+ utterance.onstart=()=>{
+  mode('speaking','TRANSMITTING','JARVIS voice communication active');
+  $('apiStatus').textContent='CONNECTED';
+ };
+
+ utterance.onboundary=()=>{
+  const core=$('core');
+  core.style.transform='scale(1.08)';
+  clearTimeout(window.coreBeatTimer);
+  window.coreBeatTimer=setTimeout(()=>{
+   core.style.transform='';
+  },130);
+ };
+
+ utterance.onend=()=>{
+  resetMode();
+  $('apiStatus').textContent='CONNECTED';
+ };
+
+ utterance.onerror=()=>{
+  resetMode();
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+/* CHAT */
+
+function addMessage(type,text){
+ const welcome=document.querySelector('.welcome');
+ if(welcome)welcome.remove();
+
+ const element=document.createElement('div');
+ element.className='msg '+type;
+
+ if(type==='ai'){
+  const label=document.createElement('div');
+  label.className='msg-label';
+  label.textContent='J.A.R.V.I.S';
+  element.appendChild(label);
+ }
+
+ const body=document.createElement('div');
+ body.textContent=text;
+ element.appendChild(body);
+
+ if(type==='ai'){
+  const play=document.createElement('button');
+  play.className='btn play-reply';
+  play.textContent='🔊 Play reply';
+  play.onclick=()=>speak(text);
+  element.appendChild(play);
+ }
+
+ $('messages').appendChild(element);
+ $('messages').scrollTop=$('messages').scrollHeight;
+}
+
+/* ASK GEMINI */
+
+async function ask(text){
+ text=String(text||'').trim();
+
+ if(!text||busy)return;
+
+ busy=true;
+ $('send').disabled=true;
+
+ addMessage('user',text);
+
+ history.push({role:'user',text});
+
+ $('prompt').value='';
+
+ mode('thinking','ANALYSING','JARVIS is processing your command');
+ $('apiStatus').textContent='PROCESSING';
+
+ addActivity('Command received',text.slice(0,90),'⌘');
+
+ const loading=document.createElement('div');
+ loading.className='msg ai';
+ loading.textContent='JARVIS is analysing...';
+ $('messages').appendChild(loading);
+
+ try{
+  const response=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    message:text,
+    history:history.slice(-16),
+    language:$('language').value
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||'API request failed');
   }
 
+  const reply=data.reply||'I could not generate a response.';
+
+  loading.remove();
+
+  addMessage('ai',reply);
+
+  history.push({role:'assistant',text:reply});
+
+  $('apiStatus').textContent='CONNECTED';
+
+  addActivity('JARVIS responded','AI response received','✦');
+
+  resetMode();
+
+  if(autoVoice)speak(reply);
+
+ }catch(error){
+  loading.remove();
+
+  addMessage(
+   'ai',
+   'Connection error: '+error.message+
+   '\n\nPlease check your Cloudflare Pages deployment and GEMINI_API_KEY secret.'
+  );
+
+  $('apiStatus').textContent='ERROR';
+
+  mode('','CONNECTION ISSUE','Check your Gemini API configuration');
+
+  addActivity('API connection issue',error.message,'!');
+ }finally{
+  busy=false;
+  $('send').disabled=false;
+ }
+}
+
+/* COMMANDS */
+
+$('send').onclick=()=>ask($('prompt').value);
+
+$('prompt').addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&!event.shiftKey){
+  event.preventDefault();
+  ask($('prompt').value);
+ }
 });
+
+document.querySelectorAll('[data-command]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  ask(button.dataset.command);
+ });
+});
+
+/* MICROPHONE */
+
+const Recognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(Recognition){
+ $('mic').onclick=()=>{
+  const recognition=new Recognition();
+  recognition.lang=$('language').value;
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+
+  recognition.onstart=()=>{
+   mode('listening','LISTENING','Speak your command');
+   $('apiStatus').textContent='VOICE INPUT';
+  };
+
+  recognition.onresult=event=>{
+   const transcript=event.results[0][0].transcript;
+   $('prompt').value=transcript;
+   ask(transcript);
+  };
+
+  recognition.onerror=()=>{
+   resetMode();
+   $('apiStatus').textContent='MIC ERROR';
+   addActivity('Microphone unavailable','Check browser microphone permission','!');
+  };
+
+  recognition.onend=()=>{
+   if(!busy)resetMode();
+  };
+
+  try{
+   recognition.start();
+  }catch(error){
+   addActivity('Microphone error',error.message,'!');
+  }
+ };
+}else{
+ $('mic').disabled=true;
+ $('mic').title='Speech recognition is not supported by this browser';
+}
+
+/* VOICE SWITCH */
+
+$('autoVoice').onclick=()=>{
+ autoVoice=!autoVoice;
+
+ $('autoVoice').textContent=autoVoice?'🔊 Voice ON':'🔇 Voice OFF';
+
+ if(!autoVoice&&'speechSynthesis' in window){
+  speechSynthesis.cancel();
+  resetMode();
+ }
+};
 
 /* NEW SESSION */
 
-$('clear').onclick = () => {
+$('clear').onclick=()=>{
+ if('speechSynthesis' in window)speechSynthesis.cancel();
 
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-  }
+ history=[];
 
-  coreWrap.classList.remove(
-    'voice-active',
-    'beat'
-  );
+ $('messages').innerHTML=`
+  <div class="welcome">
+   <div style="font-size:27px;color:var(--cyan)">✦</div>
+   <strong>New session initiated.</strong>
+   JARVIS is ready for your next command.
+  </div>
+ `;
 
-  history = [];
+ resetMode();
+ $('apiStatus').textContent='CONNECTED';
 
-  $('messages').innerHTML = `
-    <div class="welcome">
-      <div style="font-size:30px;color:#65eaff">✦</div>
-      <strong>New session initiated.</strong>
-      Ready for your next command.
-    </div>
-  `;
-
-  $('status').textContent = 'SYSTEM ONLINE · READY';
-
-  mode(
-    '',
-    'AT YOUR SERVICE',
-    'Your intelligent assistant is standing by'
-  );
-
+ addActivity('New session','Conversation history cleared','✦');
 };
 
-/* AUTO VOICE */
+/* INITIALIZATION */
 
-$('autoVoice').onclick = () => {
+resetMode();
 
-  autoVoice = !autoVoice;
+$('language').addEventListener('change',()=>{
+ addActivity('Language updated',$('language').selectedOptions[0].text,'◈');
+});
 
-  $('autoVoice').textContent =
-    autoVoice
-      ? '🔊 AUTO VOICE ON'
-      : '🔇 AUTO VOICE OFF';
-
-  if (!autoVoice && 'speechSynthesis' in window) {
-    speechSynthesis.cancel();
-
-    coreWrap.classList.remove(
-      'voice-active',
-      'beat'
-    );
-  }
-
-};
-
-/* LOAD AVAILABLE VOICES */
-
-if ('speechSynthesis' in window) {
-
-  loadVoices();
-
-  speechSynthesis.onvoiceschanged = loadVoices;
-
-} else {
-
-  $('autoVoice').disabled = true;
-
-}
-
-/* MICROPHONE INPUT */
-
-const Recognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-if (Recognition) {
-
-  $('mic').onclick = () => {
-
-    const recognition = new Recognition();
-
-    recognition.lang = $('language').value;
-
-    recognition.interimResults = false;
-
-    recognition.onstart = () => {
-
-      $('status').textContent = 'VOICE INPUT ACTIVE';
-
-      coreWrap.classList.remove('voice-active');
-
-      mode(
-        'listening',
-        'LISTENING',
-        'Speak your command now'
-      );
-
-    };
-
-    recognition.onresult = event => {
-
-      const transcript =
-        event.results[0][0].transcript;
-
-      $('prompt').value = transcript;
-
-      ask(transcript);
-
-    };
-
-    recognition.onerror = () => {
-
-      $('status').textContent = 'MICROPHONE UNAVAILABLE';
-
-      mode(
-        '',
-        'AT YOUR SERVICE',
-        'Check microphone permission'
-      );
-
-    };
-
-    recognition.onend = () => {
-
-      if (!busy && !$('coreWrap').classList.contains('voice-active')) {
-
-        mode(
-          '',
-          'AT YOUR SERVICE',
-          'Your intelligent assistant is standing by'
-        );
-
-      }
-
-    };
-
-    recognition.start();
-
-  };
-
-} else {
-
-  $('mic').disabled = true;
-
-  $('mic').title = 'Speech recognition is not supported';
-
-}
-
-/* INITIALIZE */
-
-mode(
-  '',
-  'AT YOUR SERVICE',
-  'Your intelligent assistant is standing by'
-);
-
+$('apiStatus').textContent='READY';
 </script>
-
 </body>
 </html>
