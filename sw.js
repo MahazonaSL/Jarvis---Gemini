@@ -1,39 +1,34 @@
+const CACHE = 'jarvis-v1';
+const SHELL = ['/', '/manifest.json', '/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
-const CACHE = "jarvis-shell-v1";
-const FILES = ["/", "/index.html", "/manifest.json"];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
 
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(FILES))
-      .then(() => self.skipWaiting())
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key !== CACHE)
-          .map(key => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", event => {
-  const request = event.request;
-  const url = new URL(request.url);
-
-  if (
-    url.origin !== self.location.origin ||
-    url.pathname.startsWith("/api/") ||
-    request.method !== "GET"
-  ) return;
-
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(() => caches.match("/"))
-    );
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  const url = new URL(req.url);
+  // Never cache the AI backend or non-GET requests
+  if (req.method !== 'GET' || url.pathname.startsWith('/api/')) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('/')));
+    return;
   }
+  e.respondWith(
+    caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok && url.origin === location.origin) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }
+      return res;
+    }))
+  );
 });
