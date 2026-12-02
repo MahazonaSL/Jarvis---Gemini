@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050914">
 <meta name="description" content="JARVIS AI Business Command Centre">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
 <link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>J.A.R.V.I.S — Business Command Centre</title>
 
@@ -35,6 +39,7 @@ body:before{
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+[hidden]{display:none!important}
 .app{position:relative;z-index:1;display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
 .sidebar{
  position:sticky;top:0;height:100vh;padding:24px 15px;
@@ -47,29 +52,6 @@ button{cursor:pointer}
  display:grid;place-items:center;font-size:24px;color:white;
  background:radial-gradient(circle,#17649a,#071426);box-shadow:0 0 25px #35cfff55;
 }
-.brand h1{margin:0;font-size:16px;letter-spacing:4px}
-.brand small{display:block;margin-top:5px;font-size:8px;letter-spacing:2px;color:var(--muted)}
-.nav-label{margin:25px 10px 10px;color:#536c89;font-size:9px;letter-spacing:2px}
-.nav{display:flex;flex-direction:column;gap:5px}
-.nav button{
- text-align:left;border:1px solid transparent;color:#91a6c2;background:transparent;
- padding:12px;border-radius:10px;font-size:12px;display:flex;align-items:center;gap:12px;transition:.2s;
-}
-.nav button:hover,.nav button.active{background:linear-gradient(90deg,#12335399,#13234355);border-color:#56d9ff30;color:var(--cyan)}
-.nav-icon{width:20px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:auto;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0c192c}
-.sidebar-bottom small{color:var(--muted);font-size:9px;letter-spacing:1px}
-.sidebar-bottom strong{display:block;margin-top:8px;font-size:12px}
-.main{min-width:0;padding:24px 27px 35px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.page-title h2{margin:0;font-size:20px;letter-spacing:1px}
-.page-title p{color:var(--muted);font-size:11px;margin:7px 0 0}
-.top-actions{display:flex;align-items:center;gap:10px}
-.status-pill{display:flex;align-items:center;gap:8px;border:1px solid #48e9b233;background:#48e9b20b;color:var(--green);padding:9px 12px;border-radius:30px;font-size:9px;letter-spacing:1px}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:blink 1.5s infinite}
-@keyframes blink{50%{opacity:.3}}
-select{background:#101d32;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:9px;font-size:11px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 15px 50px #0002}
 .panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .panel-head h3{margin:0;font-size:11px;letter-spacing:1.5px;font-weight:600}
 .panel-head span{color:var(--muted);font-size:9px}
@@ -209,7 +191,7 @@ footer{text-align:center;padding:30px 10px 5px;color:#506783;font-size:9px;lette
  <nav class="nav">
   <button class="active" data-page="overview"><span class="nav-icon">⌂</span> Overview</button>
   <button data-page="intelligence"><span class="nav-icon">◎</span> Intelligence</button>
-  <button data-page="leads"><span class="nav-icon">♙</span> Leads & CRM</button>
+  <button data-page="leads"><span class="nav-icon">♙</span> Leads &amp; CRM</button>
   <button data-page="websites"><span class="nav-icon">◈</span> Website Factory</button>
   <button data-page="marketing"><span class="nav-icon">✧</span> Marketing</button>
   <button data-page="projects"><span class="nav-icon">▤</span> Projects</button>
@@ -228,6 +210,7 @@ footer{text-align:center;padding:30px 10px 5px;color:#506783;font-size:9px;lette
   <p id="pageDescription">Your business operations at a glance.</p>
  </div>
  <div class="top-actions">
+  <button class="btn" id="installApp" hidden>⬇ Install</button>
   <div class="status-pill"><span class="dot"></span>SYSTEM ONLINE</div>
   <select id="language">
    <option value="en-US">EN</option>
@@ -322,7 +305,7 @@ footer{text-align:center;padding:30px 10px 5px;color:#506783;font-size:9px;lette
 
 <section class="section" id="leads">
  <div class="workspace">
-  <div class="panel workspace-intro"><h2>Leads & Customer Relationship Management</h2><p>Prepare prospect lists, organize customer information and create personalized outreach. Your current backend does not yet save CRM records.</p><button class="btn primary" data-command="Design a CRM workflow for my digital agency. Include prospect name, business, website, contact details, status, estimated project value and next follow-up.">Design CRM workflow ↗</button></div>
+  <div class="panel workspace-intro"><h2>Leads &amp; Customer Relationship Management</h2><p>Prepare prospect lists, organize customer information and create personalized outreach. Your current backend does not yet save CRM records.</p><button class="btn primary" data-command="Design a CRM workflow for my digital agency. Include prospect name, business, website, contact details, status, estimated project value and next follow-up.">Design CRM workflow ↗</button></div>
   <div class="workspace-grid">
    <div class="panel feature"><div class="feature-icon">♙</div><h3>Lead Discovery</h3><p>Research potential customers and identify opportunities.</p><button class="btn" data-command="Help me find and qualify potential website design clients.">Research leads</button></div>
    <div class="panel feature"><div class="feature-icon">✉</div><h3>Sales Outreach</h3><p>Draft tailored introductions, proposals and follow-up messages.</p><button class="btn" data-command="Write a professional personalized outreach message for a small business that might need a website.">Create outreach</button></div>
@@ -362,7 +345,7 @@ footer{text-align:center;padding:30px 10px 5px;color:#506783;font-size:9px;lette
 
 <section class="section" id="finance">
  <div class="workspace">
-  <div class="panel workspace-intro"><h2>Finance & Business Reports</h2><p>Prepare estimates, invoices, project budgets and business reports. Actual payment collection and financial records require a connected payment or accounting system.</p><button class="btn primary" data-command="Design a simple financial tracking system for my digital agency. Include client invoices, project estimates, expenses and payment status.">Design finance workflow ↗</button></div>
+  <div class="panel workspace-intro"><h2>Finance &amp; Business Reports</h2><p>Prepare estimates, invoices, project budgets and business reports. Actual payment collection and financial records require a connected payment or accounting system.</p><button class="btn primary" data-command="Design a simple financial tracking system for my digital agency. Include client invoices, project estimates, expenses and payment status.">Design finance workflow ↗</button></div>
   <div class="workspace-grid">
    <div class="panel feature"><div class="feature-icon">◇</div><h3>Project Estimates</h3><p>Prepare professional project quotations and pricing breakdowns.</p><button class="btn" data-command="Create a professional website design quotation template.">Create estimate</button></div>
    <div class="panel feature"><div class="feature-icon">▥</div><h3>Business Reporting</h3><p>Prepare reports for projects, sales, expenses and business performance.</p><button class="btn" data-command="Create a monthly digital agency business report template.">Create report</button></div>
@@ -376,7 +359,7 @@ footer{text-align:center;padding:30px 10px 5px;color:#506783;font-size:9px;lette
 
 <script>
 const $ = id => document.getElementById(id);
-let history = [];
+let chatHistory = [];
 let busy = false;
 let autoVoice = true;
 let voices = [];
@@ -492,7 +475,7 @@ async function ask(text){
  if(!text||busy)return;
  busy=true;$('send').disabled=true;
  addMessage('user',text);
- history.push({role:'user',text});
+ chatHistory.push({role:'user',text});
  $('prompt').value='';
  mode('thinking','ANALYSING','JARVIS is processing your command');
  $('apiStatus').textContent='PROCESSING';
@@ -504,13 +487,13 @@ async function ask(text){
   const response=await fetch('/api/chat',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({message:text,history:history.slice(-16),language:$('language').value})
+   body:JSON.stringify({message:text,history:chatHistory.slice(-16),language:$('language').value})
   });
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'API request failed');
   const reply=data.reply||'I could not generate a response.';
   loading.remove();addMessage('ai',reply);
-  history.push({role:'assistant',text:reply});
+  chatHistory.push({role:'assistant',text:reply});
   $('apiStatus').textContent='CONNECTED';
   addActivity('JARVIS responded','AI response received','✦');
   resetMode();
@@ -568,7 +551,7 @@ $('autoVoice').onclick=()=>{
 
 $('clear').onclick=()=>{
  if('speechSynthesis' in window)speechSynthesis.cancel();
- history=[];
+ chatHistory=[];
  $('messages').innerHTML=`
   <div class="welcome">
    <div style="font-size:27px;color:var(--cyan)">✦</div>
@@ -587,28 +570,29 @@ $('apiStatus').textContent='READY';
 
 /* PWA INSTALL SUPPORT */
 let deferredInstallPrompt=null;
+const installButton=$('installApp');
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault();
  deferredInstallPrompt=event;
- const installButton=$('installApp');
  if(installButton)installButton.hidden=false;
 });
 window.addEventListener('appinstalled',()=>{
  deferredInstallPrompt=null;
- const installButton=$('installApp');
  if(installButton)installButton.hidden=true;
  addActivity('JARVIS installed','App installed on this device','✦');
 });
-$('installApp').addEventListener('click',async()=>{
- if(!deferredInstallPrompt){
-  addActivity('Installation','Use your browser menu to install JARVIS','ℹ');
-  return;
- }
- deferredInstallPrompt.prompt();
- await deferredInstallPrompt.userChoice;
- deferredInstallPrompt=null;
- $('installApp').hidden=true;
-});
+if(installButton){
+ installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt){
+   addActivity('Installation','Use your browser menu to install JARVIS','ℹ');
+   return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.hidden=true;
+ });
+}
 
 /* SERVICE WORKER */
 if('serviceWorker' in navigator){
